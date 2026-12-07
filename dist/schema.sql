@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, role TEXT NOT NULL, display_name TEXT NOT NULL, team_member_id INTEGER);
+CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS team (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT, role TEXT NOT NULL, day_rate INTEGER NOT NULL, skills TEXT);
+CREATE TABLE IF NOT EXISTS packages (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL, days INTEGER NOT NULL, description TEXT);
+CREATE TABLE IF NOT EXISTS addons (id INTEGER PRIMARY KEY, name TEXT NOT NULL, price INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, couple TEXT NOT NULL, phone TEXT, cnic TEXT, event_type TEXT NOT NULL, event_date TEXT NOT NULL, event_time TEXT, package_id INTEGER, package_price INTEGER NOT NULL, addons_total INTEGER NOT NULL DEFAULT 0, addons_note TEXT, total INTEGER NOT NULL, advance INTEGER NOT NULL DEFAULT 0, balance INTEGER NOT NULL DEFAULT 0, balance_due INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL, photographer_id INTEGER, videographer_id INTEGER, venue TEXT, notes TEXT, gcal_event_id TEXT, didit_status TEXT NOT NULL DEFAULT 'unverified', didit_session_id TEXT, didit_session_url TEXT);
+CREATE TABLE IF NOT EXISTS shoots (id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, shoot_date TEXT NOT NULL, venue TEXT, photographer_id INTEGER, videographer_id INTEGER, time TEXT, checklist TEXT, clash_resolved INTEGER NOT NULL DEFAULT 0, notes TEXT);
+CREATE TABLE IF NOT EXISTS editing_jobs (id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, editor_id INTEGER NOT NULL, photo_count INTEGER NOT NULL, stage TEXT NOT NULL, due_date TEXT NOT NULL, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS albums (id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, spec TEXT NOT NULL, pages INTEGER NOT NULL, design_status TEXT NOT NULL, proof_sent_date TEXT, revision_rounds INTEGER NOT NULL DEFAULT 0, revision_charge INTEGER NOT NULL DEFAULT 0, print_status TEXT NOT NULL, delivery_status TEXT NOT NULL, due_date TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS proofs (id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, share_code TEXT NOT NULL, status TEXT NOT NULL, selections TEXT, revision_notes TEXT);
+CREATE TABLE IF NOT EXISTS deliveries (id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, soft_copy_method TEXT, soft_copy_date TEXT, album_handover_date TEXT, receiver_name TEXT, signature_note TEXT, balance_collected INTEGER NOT NULL DEFAULT 0, preview_sla_weeks INTEGER NOT NULL DEFAULT 4, album_sla_weeks INTEGER NOT NULL DEFAULT 6);
+CREATE TABLE IF NOT EXISTS costs (id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL, category TEXT NOT NULL, amount INTEGER NOT NULL, paid INTEGER NOT NULL DEFAULT 0, note TEXT);
+CREATE TABLE IF NOT EXISTS expenses (id INTEGER PRIMARY KEY, category TEXT NOT NULL, amount INTEGER NOT NULL, event_id INTEGER, expense_date TEXT NOT NULL, note TEXT);
+CREATE TABLE IF NOT EXISTS attendance (id INTEGER PRIMARY KEY, team_member_id INTEGER NOT NULL, date TEXT NOT NULL, status TEXT NOT NULL, note TEXT, UNIQUE(team_member_id, date));
+CREATE TABLE IF NOT EXISTS idempotency_keys (key TEXT PRIMARY KEY, action TEXT NOT NULL, created_at INTEGER NOT NULL, used_at INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS calendar_tokens (id INTEGER PRIMARY KEY, provider TEXT NOT NULL, access_token TEXT, refresh_token TEXT, expires_at INTEGER, calendar_id TEXT, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS webhook_events (event_id TEXT PRIMARY KEY, received_at INTEGER NOT NULL);

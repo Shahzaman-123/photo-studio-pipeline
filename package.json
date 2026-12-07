@@ -1,0 +1,1 @@
+{"dependencies":{"hono":"^4.13.0"},"devDependencies":{"esbuild":"^0.25.0"},"name":"photo-studio-pipeline","private":true,"scripts":{"build":"node build.mjs"},"type":"module","version":"1.0.0"}
